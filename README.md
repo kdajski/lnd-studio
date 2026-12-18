@@ -44,3 +44,12 @@ Vuelve a ejecutar el compilador después de editar las fuentes. El Worker genera
 5. Abre el sitio. El Worker crea las tablas que falten en la primera petición.
 
 La aplicación requiere el Worker para servir las páginas y gestionar las sesiones. El repositorio no incluye ninguna base de datos ni cuentas. El formulario permite contraseñas vacías. Si vas a usarlo con datos reales, configura una política de contraseñas adecuada antes de publicarlo.
+
+## Actualizaciones automáticas
+
+El flujo de GitHub Actions publica en el Worker existente lnd-studio al subir cambios a main. También admite ejecución manual desde Actions en main. Requiere dos secretos del repositorio.
+
+- CLOUDFLARE_ACCOUNT_ID contiene el identificador de cuenta de Cloudflare.
+- CLOUDFLARE_API_TOKEN permite leer la configuración y actualizar el Worker. Limita el permiso de edición de Workers al recurso necesario.
+
+El flujo compila y prueba antes de publicar, exige la vinculación D1 llamada DB y conserva las vinculaciones existentes por tipo. Solo el paso de publicación recibe los secretos. Protege el acceso de escritura a main y revisa los cambios antes de fusionarlos.
