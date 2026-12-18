@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises'
-const { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token } = process.env
-if (!token || !/^[a-f0-9]{32}$/i.test(account || '')) {
-  throw Error('Configura CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en los secretos de GitHub Actions.')
-}
+const account = process.env.CLOUDFLARE_ACCOUNT_ID?.trim()
+const token = process.env.CLOUDFLARE_API_TOKEN?.trim()
+const errors = []
+if (!token) errors.push('Falta el secreto CLOUDFLARE_API_TOKEN.')
+if (!account) errors.push('Falta el secreto CLOUDFLARE_ACCOUNT_ID.')
+else if (!/^[a-f0-9]{32}$/i.test(account)) errors.push('CLOUDFLARE_ACCOUNT_ID debe tener 32 caracteres hexadecimales.')
+if (errors.length) throw Error(errors.join(' '))
 
 const url = 'https://api.cloudflare.com/client/v4/accounts/' + account + '/workers/scripts/lnd-studio'
 async function api(path, options = {}) {
