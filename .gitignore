@@ -1,0 +1,10 @@
+LND-Worker.js
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+*.sqlite*
+*.db
+*.log
+progreso*.json
+.DS_Store

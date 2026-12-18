@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso · LND Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-width:920px;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 65%,#28204465,transparent 58%),#0e1019;color:#f5f4ff;font:16px/1.5 "Segoe UI Variable","Segoe UI",sans-serif;color-scheme:dark;--a:#b7aaff;--mut:#afb3c9}
+main{width:min(1080px,91vw);display:grid;grid-template-columns:1.04fr 1fr;border:1px solid #34364a;border-radius:26px;overflow:hidden;background:#171a27;box-shadow:0 24px 85px #05061366}
+section{position:relative;overflow:hidden;isolation:isolate;padding:42px 9%;background:linear-gradient(165deg,#262342 0%,#393366 38%,#7773ce 73%)}
+.logo{display:flex;align-items:center;font-size:23px;font-weight:720;letter-spacing:-.8px;gap:11px}
+.logo span{color:#cabbff;margin-left:-6px}
+h1{font-size:clamp(39px,3.8vw,56px);line-height:1.09;margin:64px 0 17px;letter-spacing:-2px;font-weight:720}
+h1 strong{color:#d2c6ff;font-weight:inherit}
+section p{font-size:17px;margin:0;color:#e3defa;max-width:330px}
+.land{position:absolute;inset:auto 0 0;height:44%;z-index:-1;mask-image:linear-gradient(transparent,#000 24%)}
+.land svg{width:100%;height:100%}
+form{padding:48px clamp(36px,4.6vw,66px) 32px;min-height:596px;display:flex;flex-direction:column;justify-content:center}
+nav{display:flex;background:#10131f;border-radius:12px;padding:5px;border:1px solid #303346;margin-bottom:32px}
+button,input{font:inherit;border:0;border-radius:9px}
+button{color:inherit;cursor:pointer;background:transparent;font-weight:600}
+nav button{flex:1;padding:9px 0;color:var(--mut);font-size:14px}
+nav button[aria-pressed=true]{background:#343052;color:#d9d2ff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+h2{font-size:32px;letter-spacing:-1px;margin:0 0 4px;line-height:1.2}
+form p,small{font-size:14px;color:var(--mut);margin:0}
+label{display:block;font-size:14px;font-weight:600;margin:22px 0 8px}
+input{padding:12px 15px;background:#10131e;color:white;width:100%;border:1px solid #383b50;font-size:15px}
+input::placeholder{color:#8e95ac}
+.field{position:relative}
+.field input{padding-right:52px}
+#show{position:absolute;inset:5px 5px 5px auto;width:40px;color:var(--mut);display:grid;place-content:center}
+#show[aria-pressed=true]{color:var(--a)}
+#submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;background:var(--a);color:#151328;margin-top:26px}
+#submit:hover{background:#c9bfff}
+button:disabled{opacity:.6;cursor:wait}
+#msg{min-height:24px;color:#ffafbb;text-align:center;margin-top:10px}
+@media(max-height:680px){form{min-height:540px;padding-block:25px 14px}h1{margin-top:42px}nav{margin-bottom:20px}}
+body{min-width:0;background:#0d0e18;padding:24px;--a:#bbaaff}
+main{width:min(1120px,94vw);background:#181a28;box-shadow:0 36px 100px #0005;border-color:#323549}
+section{padding:42px 9%;background:linear-gradient(#1b1a34,#292553 48%,#534887)}
+.land{height:55%;mask-image:linear-gradient(transparent,#000 22%)}.land svg{position:absolute;width:100%;height:100%;object-fit:cover}
+h1{margin-top:48px;font-size:clamp(38px,3.8vw,54px);line-height:1.04}
+section p{max-width:375px;font-size:16px;line-height:1.55}
+form{min-height:640px}input{min-width:0}form,section{min-width:0}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr}section{padding:30px 7%}h1{margin-top:40px}form{padding-inline:26px;min-height:565px}.land{height:50%}}
+@media(max-width:720px){body{padding:0;display:block;background:#181a28}main{display:block;width:100%;border:0;border-radius:0}section{padding:23px 6%;min-height:194px;background:#292553}section p{display:none}.land{height:100%;mask-image:linear-gradient(90deg,transparent 4%,#000 85%);left:20%}.land svg{width:125%;right:-10%}h1{font-size:clamp(26px,6.6vw,35px);margin:29px 0 0;letter-spacing:-1px;text-shadow:0 1px 5px #24234066}.logo{font-size:20px}.logo svg{width:29px}form{min-height:auto;padding:24px 6% 14px;max-width:510px;margin:auto}nav{margin-bottom:20px}h2{font-size:27px}label{margin-top:16px}input{font-size:16px}#submit{margin-top:21px}}
+button,input{transition:background .16s,border-color .16s}input:hover{border-color:#8376b5}
+</style>
+<main>
+<section>
+<div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#b3a5ff"/><path d="M12 11 5.5 18 12 25M24 11l6.5 7-6.5 7M20.5 8l-5 20" fill="none" stroke="#191332" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LND <span>Studio</span></div>
+<h1>Aprende a crear<br><strong>tu propia web.</strong></h1>
+<p>Practica en el editor, explora webs completas y prepara tus exámenes de 1.º DAW.</p>
+<div class="land" aria-hidden="true"><svg preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#292553"/><stop offset=".35" stop-color="#59509d"/><stop offset=".56" stop-color="#a477cd"/><stop offset=".76" stop-color="#ffad98"/><stop offset="1" stop-color="#ffd49e"/></linearGradient>
+<linearGradient id="sea" x2=".12" y2="1"><stop stop-color="#bb86d9"/><stop offset=".4" stop-color="#636bce"/><stop offset="1" stop-color="#22285b"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#fff5c3" stop-opacity="0"/><stop offset="1" stop-color="#fff5c3" stop-opacity=".65"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffbce"/><stop offset="1" stop-color="#ffc579"/></linearGradient>
+<path id="pine" d="M0 0l-7 21 3-1-8 16 6-2-11 20 9-3-15 25 19-4v14h7V72l17 3-12-24 8 3-11-20 7 3-9-18 4 3Z"/>
+<path id="star" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#feebce"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v400H0z"/>
+<g fill="#e1d4ff"><circle cx="380" cy="68" r="2"/><circle cx="624" cy="83" r="2"/><circle cx="450" cy="131" r="1.5"/><circle cx="294" cy="114" r="2"/><circle cx="403" cy="158" r="1.5"/><circle cx="213" cy="95" r="1.5"/><circle cx="532" cy="38" r="2"/><circle cx="150" cy="162" r="2"/><circle cx="573" cy="94" r="1.5"/><circle cx="634" cy="161" r="1.5"/><circle cx="129" cy="44" r="2"/></g>
+<use href="#star" x="244" y="146"/><use href="#star" x="575" y="56"/><use href="#star" x="431" y="92"/><use href="#star" x="175" y="101"/>
+<path d="M343 94l-59 32 34-15zM509 30l-48 24 20-8z" fill="#eee7ff" opacity=".65"/>
+<circle cx="370" cy="252" r="99" fill="#ffc9a9" opacity=".12"/><circle cx="370" cy="252" r="78" fill="#ffe5ae" opacity=".24"/><circle cx="370" cy="252" r="61" fill="url(#sun)"/>
+<path fill="#ffc5b4" opacity=".62" d="M156 201l66-9 22-12 44 14 84 9zM358 240l87-10 33 4 73 7zM535 190l90-14 40 6 55-2v12zM274 220l52-5 24 6z"/>
+<path fill="#9665ae" d="M0 224l103-41 56 33 39-9 73 39 40 5 35 33 79 4 82-57 23 3 62-37 128 12v91H0z"/>
+<path fill="#654e9f" d="M0 176l118 54 28-7 78 35 49 4 62 32H0zM375 294l82-37 30 1 94-45 60 8 79-43v120z"/>
+<path fill="url(#sea)" d="M0 289h720v111H0z"/>
+<path fill="#ffce96" d="M309 290h133l-52 4 31 2-88 4 26 3-56 2 70 3-21 4 63 1-87 6 33 3-18 2h60l-39 5 23 3-56 1 34 3 10 5 16-5 38-2-33-4 30-7-28-3 44-4-36-5 20-5-28-3 42-4-16-3 42-6z"/>
+<path stroke="#e0b0fb" stroke-width="2" opacity=".6" d="M175 304h97m-112 14h122m-8 12h38m-60 11h29m123 8h55m-151 6h50m15 17h60M95 297h88m225 5h64"/>
+<path d="M526 148L170 111v112l356-63z" fill="url(#beam)"/>
+<g stroke="#463667" stroke-width="3" stroke-linecap="round"><path d="M522 127v-12m-13 34h27v15h-27z" fill="#fff6bb"/><path d="M516 149v14m14-14v14"/><path d="M501 159v8h43v-8m-44 8h45"/></g>
+<path fill="#222447" d="M502 145l20-19 21 19v4h-41zM506 167h33l-5 10h-23z"/>
+<path fill="#ffdeb3" d="M512 175h21l10 102h-42z"/><path fill="#ec7769" d="M510 192h25l2 15h-29zm-4 37h33l2 17h-37z"/>
+<path fill="#48367b" opacity=".6" d="M524 175h10l10 102h-19z"/>
+<path fill="#302759" d="M516 181h5v9h-5zm-2 33h6v10h-6zm-5 47q0-12 10-7v18h-10z"/>
+<path fill="#ffd7a3" d="M548 241l21-22 26 24v27h-47z"/><path fill="#352a62" d="M540 245l27-33h33l29 31h-37l-24-23-18 25zM592 242h36v30h-36zM560 245h10v22h-10z"/>
+<path fill="#ffe09d" d="M599 248h6v9h-6zm11 0h6v9h-6z"/>
+<g fill="#38316d"><use href="#pine" transform="translate(646 170) scale(1.2)"/><use href="#pine" transform="translate(670 143) scale(1.65)"/><use href="#pine" transform="translate(463 240) scale(.5)"/><use href="#pine" transform="translate(484 225) scale(.7)"/></g>
+<path fill="#30295c" d="M720 209l-41 30-62 17-92 10-50 2-49 14 19 18 70 4-17 26 104-9 118-29z"/>
+<path fill="#7753a4" d="M425 282l72-8-32 19 25-2-9 6-36 3zm72 48 32-35 60-10-25 16-9 15z"/>
+<path fill="#1b2045" d="M720 204l-46 27-19 37-77 21-4 31-37 6-79 51-71 23h333zM0 208l107 61 47 7 41 36 83 21 92 67H0z"/>
+<g fill="#191d42"><use href="#pine" transform="translate(710 91) scale(2.4)"/><use href="#pine" transform="translate(655 252) scale(1.45)"/><use href="#pine" transform="translate(603 283) scale(.9)"/><use href="#pine" transform="translate(137 165) scale(2)"/><use href="#pine" transform="translate(185 229) scale(1.1)"/><use href="#pine" transform="translate(220 265) scale(.8)"/></g>
+<path fill="#111631" d="M0 292l159 35 68 34 91 39H0zm720-44-44 58-74 25-81 69h199z"/>
+<path d="M393 176q9-2 15 6 2-9 13-11m-59-5q6-1 9 4 2-5 10-7m37 33q7-2 11 4 4-6 10-7" stroke="#483566" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+</section>
+<form method="post">
+<nav aria-label="Acceso"><button type="button" aria-pressed="true">Iniciar sesión</button><button type="button" aria-pressed="false">Crear cuenta</button></nav>
+<h2>¡Hola de nuevo!</h2>
+<p id="info">Entra para continuar donde lo dejaste.</p>
+<label for="user">Usuario</label>
+<input id="user" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_\-]{3,24}" title="Usa de 3 a 24 letras sin tildes, números, guiones o guiones bajos." required placeholder="Tu usuario" autocapitalize="none" spellcheck="false">
+<label for="pass">Contraseña</label>
+<div class="field"><input type="password" id="pass" autocomplete="current-password" placeholder="Tu contraseña">
+<button type="button" id="show" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<button id="submit"><span>Entrar</span> <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<p id="msg" role="alert"></p>
+</form>
+</main>
+<script>
+const form=document.querySelector('form'),tabs=document.querySelectorAll('nav button'),pass=document.querySelector('#pass'),show=document.querySelector('#show'),msg=document.querySelector('#msg');
+let register=false;
+function toggle(visible){
+ pass.type=visible?'text':'password';
+ show.setAttribute('aria-pressed',visible);
+ show.setAttribute('aria-label',visible?'Ocultar contraseña':'Mostrar contraseña')
+}
+show.onclick=()=>toggle(pass.type==='password');
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ register=i===1;
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b===tab));
+ document.querySelector('h2').textContent=register?'Crea tu cuenta':'¡Hola de nuevo!';
+ document.querySelector('#info').textContent=register?'Elige un usuario de 3 a 24 caracteres. No necesitas correo.':'Entra para continuar donde lo dejaste.';
+ pass.autocomplete=register?'new-password':'current-password';
+ document.querySelector('#submit span').textContent=register?'Crear cuenta':'Entrar';
+ toggle(false);msg.textContent='';document.querySelector('#user').focus()
+});
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const name=document.querySelector('#user').value;
+ const encode=s=>new TextEncoder().encode(s);
+ const busy=value=>form.querySelectorAll('input,button').forEach(el=>el.disabled=value);
+ busy(true);msg.textContent='';
+ try{
+  const key=await crypto.subtle.importKey('raw',encode(pass.value),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encode('LND:v1:'+location.host+':'+name.toLowerCase()),iterations:600000},key,256);
+  const proof=Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('');
+  const res=await fetch(register?'/api/register':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,proof})});
+  if(res.ok){pass.value='';location.replace('/');return}
+  msg.textContent=(await res.json()).error
+ }catch{msg.textContent='No se pudo conectar. Inténtalo otra vez.'}
+ busy(false)
+};
+</script>
+</html>
